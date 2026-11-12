@@ -13,6 +13,7 @@ public class Controlador extends HttpServlet {
 
     CategoriaDAO categoriaDAO = new CategoriaDAO();
     ProductoDAO productoDAO = new ProductoDAO();
+    UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -34,7 +35,41 @@ public class Controlador extends HttpServlet {
                 request.setAttribute("listaCategoria", listaCat);
                 request.getRequestDispatcher("categoria.jsp").forward(request, response);
                 break;
+case "login":
 
+    String usuario = request.getParameter("usuario");
+    String clave = request.getParameter("clave");
+
+    Usuario u = usuarioDAO.validar(usuario, clave);
+
+   if (u != null) {
+
+    request.getSession().setAttribute(
+            "usuario",
+            u
+    );
+
+    response.sendRedirect("index.jsp");
+
+} else {
+
+    request.setAttribute(
+            "mensaje",
+            "Usuario o contraseña incorrectos"
+    );
+
+    request.getRequestDispatcher("login.jsp")
+           .forward(request, response);
+}
+    break;
+        case "logout":
+
+    request.getSession().invalidate();
+
+    response.sendRedirect("login.jsp");
+
+    break;
+        
             case "agregarCategoria":
                 String nombreCat = request.getParameter("nombre");
                 Categoria c = new Categoria();
