@@ -42,7 +42,109 @@
       justify-content: space-between;
       align-items: center;
     }
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--verde);
+}
 
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--verde);
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logout {
+    color: #e74c3c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.logout:hover {
+    text-decoration: underline;
+}
+.perfil {
+    background-color: #f4f4f4;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1px solid var(--borde);
+    text-decoration: none;
+    color: var(--texto);
+}
+
+.perfil:hover {
+    color: var(--verde);
+}
+.menu-usuario {
+    position: relative;
+    display: inline-block;
+}
+
+.perfil-btn {
+    background-color: #f4f4f4;
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--texto);
+    transition: all 0.2s ease;
+}
+.perfil-btn:hover {
+    background-color: var(--verde);
+    color: white;
+}
+.submenu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+
+    margin-top: 0;
+
+    background: white;
+    min-width: 180px;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.submenu a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: var(--texto);
+}
+
+.submenu a:hover {
+    background-color: #f5f5f5;
+}
+
+.menu-usuario:hover .submenu {
+    display: block;
+}
     main {
       flex: 1;
       padding: 30px 40px;
@@ -137,22 +239,49 @@
 
 <header>
 
-    <h1>Sistema de Inventarios</h1>
+    <div class="logo">
+        COMSES
+    </div>
 
-    <div>
+    <nav>
 
-        <span class="me-3">
-            Usuario: Administrador
-        </span>
-
-        <a href="Controlador?accion=logout"
-           class="btn btn-outline-danger btn-sm">
-
-            Cerrar Sesión
-
+        <a href="index.jsp">
+            Dashboard
         </a>
 
+        <a href="Controlador?accion=listarProducto">
+            Productos
+        </a>
+
+        <a href="Controlador?accion=listarCategoria">
+            Categorías
+        </a>
+
+    </nav>
+
+    <div class="usuario">
+
+    <div class="menu-usuario">
+
+        <button class="perfil-btn">
+            👤 Administrador ▼
+        </button>
+
+        <div class="submenu">
+
+            <a href="perfil.jsp">
+                Mi Perfil
+            </a>
+
+            <a href="Controlador?accion=logout">
+                Cerrar Sesión
+            </a>
+
+        </div>
+
     </div>
+
+</div>
 
 </header>
 
@@ -266,7 +395,6 @@
     <div class="modulo-titulo">
         Proveedores
     </div>
-
     <div class="modulo-rol">
         Rol: Administrador
     </div>
